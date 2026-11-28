@@ -7,7 +7,7 @@ self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
   var title = d.title || 'Lifey';
-  var opts = { body: d.body || '', tag: d.tag || undefined, data: { url: d.url || './', kind: d.kind || '' } };
+  var opts = { body: d.body || '', icon: d.icon || './icon-192.png', badge: d.badge || './badge-96.png', tag: d.tag || undefined, data: { url: d.url || './', kind: d.kind || '' } };
   e.waitUntil(self.registration.showNotification(title, opts).then(function () {
     return self.clients.matchAll({ type: 'window', includeUncontrolled: true });
   }).then(function (list) {
