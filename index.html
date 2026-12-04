@@ -16,6 +16,7 @@
 <!-- vWo -->
 <!-- vDuo -->
 <!-- vProj -->
+<!-- vDesk -->
 <!-- vTrk fix -->
 <!-- vRefresh -->
 <title>Lifey</title>
@@ -7703,6 +7704,282 @@ body.gdark .pjmi-it .dn{color:#9A8B86}
 html body.wh115 .w117ov{overflow:visible;height:auto}
 html body.wh115 .w117sc{overflow-y:visible!important;flex:0 1 auto!important;height:auto;min-height:0}
 html body.wh115 .w117sl{height:auto;max-height:none;overflow:visible}
+
+/* vDesk: desktop (>=1000px) Life hub in the phone / open-Duo look. Layout is untouched; only colours, frames, shapes, type.
+   Everything is inside @media (min-width:1000px), so phone (<=759px) and open Duo (760-999px) cannot change. */
+@media (min-width:1000px){
+:root{--dk-line:#E6E3E0;--dk-card:linear-gradient(180deg,#FFFFFF 0%,#FBFAF9 100%);--dk-sh:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);--dk-r:28px}
+
+/* 1. canvas: pure white, no glass blobs, no frosted frame, no taupe side panel */
+html:has(body.h93:not(.wh115)),
+body.h93:not(.wh115),
+body.h93:not(.wh115).glass,
+body.h93:not(.wh115) .app,
+body.h93:not(.wh115) .gl.h94f,
+body.h93:not(.wh115) .gmain>.h93hd,
+body.h93:not(.wh115) .gmain>.gpanel{background:#fff!important}
+body.h93:not(.wh115).glass::before,body.h93:not(.wh115).glass::after,
+body.h93:not(.wh115) .gl.h94f::before,body.h93:not(.wh115) .gl.h94f::after{display:none!important;content:none!important}
+body.h93:not(.wh115) .gl.h94f{border:0!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.h93:not(.wh115) .gmain>.h93hd,body.h93:not(.wh115) .gmain>.gpanel{border:0!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* accent panels stay grey (Mariama: keep the accent grey): .h114side keeps its original taupe; the other side panels get a soft grey */
+body.h93:not(.wh115) aside.h93r:not(.h114side){background:rgba(178,175,171,.22)!important;border:1px solid rgba(178,175,171,.45)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* 2. phone font */
+body.h93:not(.wh115),body.h93:not(.wh115) .h93hd,body.h93:not(.wh115) .gpanel,body.h93:not(.wh115) .h93dock,
+body.h93:not(.wh115) .h93hd *,body.h93:not(.wh115) .gpanel *,body.h93:not(.wh115) .h93dock *{
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",Arial,sans-serif!important}
+
+/* 3. the phone card recipe on every desktop tile */
+body.h93:not(.wh115) .gpanel .h92c:not(.h96wo),
+body.h93:not(.wh115) .gpanel .h95goals,
+body.h93:not(.wh115) .gpanel .h92mini,
+body.h93:not(.wh115) .gpanel .h92stats:not(.h114st),
+body.h93:not(.wh115) .gpanel section.tds,
+body.h93:not(.wh115) .gpanel section.pn:not(.wk-wc),
+body.h93:not(.wh115) .gpanel section.pn.wk-wc,
+body.h93:not(.wh115) .gpanel section.card,
+body.h93:not(.wh115) .gpanel section.nb-list,
+body.h93:not(.wh115) .gpanel aside.nb-side,
+body.h93:not(.wh115) .gpanel .c87main{
+ background:var(--dk-card)!important;border:1px solid var(--dk-line)!important;border-radius:var(--dk-r)!important;box-shadow:var(--dk-sh)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.h93:not(.wh115) .gpanel .h96card.h96wo{border-radius:var(--dk-r)!important;box-shadow:var(--dk-sh)!important}
+
+/* 4. rail + header chrome like the phone dock / pills */
+body.h93:not(.wh115) .h93hd .gsearch{border-color:var(--dk-line)!important}
+body.h93:not(.wh115) .h93hd .q-ib{border-color:var(--dk-line)!important}
+body.h93:not(.wh115) .h92hub.life{background:#F4F2F0!important;border-color:var(--dk-line)!important}
+
+/* 5. dark mode: same recipe as the phone dark canvas */
+body.gdark.h93:not(.wh115),html:has(body.gdark.h93:not(.wh115)),body.gdark.h93:not(.wh115).glass,
+body.gdark.h93:not(.wh115) .app,body.gdark.h93:not(.wh115) .gl.h94f,
+body.gdark.h93:not(.wh115) .gmain>.h93hd,body.gdark.h93:not(.wh115) .gmain>.gpanel{background:#000!important}
+body.gdark.h93:not(.wh115) .gpanel .h92c:not(.h96wo),body.gdark.h93:not(.wh115) .gpanel .h95goals,body.gdark.h93:not(.wh115) .gpanel .h92mini,
+body.gdark.h93:not(.wh115) .gpanel .h92stats:not(.h114st),body.gdark.h93:not(.wh115) .gpanel section.tds,body.gdark.h93:not(.wh115) .gpanel section.pn,
+body.gdark.h93:not(.wh115) .gpanel section.card,body.gdark.h93:not(.wh115) .gpanel section.nb-list,body.gdark.h93:not(.wh115) .gpanel aside.nb-side,
+body.gdark.h93:not(.wh115) .gpanel .c87main{background:linear-gradient(180deg,#1C1C1C 0%,#161616 100%)!important;border-color:#2A2A2A!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.25)!important}
+body.gdark.h93:not(.wh115) .h93dock{background:#161616!important;border-color:#2A2A2A!important}
+
+/* 3b. stat tiles, card titles and chips like the phone */
+body.h93:not(.wh115) .gpanel .stat{background:#fff!important;border:1px solid var(--dk-line)!important;border-radius:20px!important;box-shadow:0 2px 6px rgba(0,0,0,.04)!important}
+body.h93:not(.wh115) .gpanel .h92c>.q-ch>b,body.h93:not(.wh115) .gpanel .h92c>.q-ch>div>b{font-size:16px!important;font-weight:700!important;letter-spacing:-.005em}
+body.h93:not(.wh115) .gpanel section.card .t,body.h93:not(.wh115) .gpanel .tds>.hd b{font-weight:700!important}
+body.h93:not(.wh115) .gpanel .h92c,body.h93:not(.wh115) .gpanel .h95goals,body.h93:not(.wh115) .gpanel .h92mini{padding:22px!important}
+
+/* 3c. round check circles, amber / lilac action pills, regular weight for done rows (as on the phone) */
+body.h93:not(.wh115) .gpanel .check,body.h93:not(.wh115) .gpanel .h92gl button i{border-radius:50%!important}
+body.h93:not(.wh115) .gpanel .td87new{background:var(--todo,#E3A33B)!important;color:#1A1A1A!important;border-radius:999px!important;box-shadow:0 6px 16px -8px rgba(227,163,59,.55)!important}
+body.h93:not(.wh115) .gpanel .cx-radd .cx-cta{background:var(--routine,#A97CD6)!important;color:#1A1A1A!important;border-radius:999px!important;box-shadow:0 6px 16px -8px rgba(169,124,214,.55)!important}
+body.h93:not(.wh115) .gpanel .done.title,body.h93:not(.wh115) .gpanel .done .title{font-weight:400!important}
+
+/* 6. Settings sheet: same look as the phone page (system font, big bold title, each section a card) but kept as a centred dialog */
+body.h93:not(.wh115) .cx-set,body.h93:not(.wh115) .cx-set *{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",Arial,sans-serif!important}
+body.h93:not(.wh115) .cx-set{background:#fff!important;border:1px solid var(--dk-line)!important;border-radius:var(--dk-r)!important;box-shadow:0 30px 60px -20px rgba(40,30,25,.35)!important;padding:20px 22px 12px!important}
+body.h93:not(.wh115) .cx-set .cx-sh{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 0 12px!important;margin:0 0 6px!important}
+body.h93:not(.wh115) .cx-set .cx-sh .hpill,body.h93:not(.wh115) .cx-set .cx-sh>span:not(.ib){font-size:27px!important;font-weight:700!important;letter-spacing:-.03em!important;line-height:1.15;color:#1A1A1A!important;background:transparent!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-transform:none!important}
+body.h93:not(.wh115) .cx-set>section{background:var(--dk-card)!important;border:1px solid var(--dk-line)!important;border-radius:var(--dk-r)!important;box-shadow:var(--dk-sh)!important;padding:22px!important;box-sizing:border-box;margin:0 0 16px!important}
+body.gdark.h93:not(.wh115) .cx-set{background:#000!important;border-color:#2A2A2A!important}
+body.gdark.h93:not(.wh115) .cx-set .cx-sh .hpill,body.gdark.h93:not(.wh115) .cx-set .cx-sh>span:not(.ib){color:#F2ECE6!important}
+body.gdark.h93:not(.wh115) .cx-set>section{background:linear-gradient(180deg,#1C1C1C 0%,#161616 100%)!important;border-color:#2A2A2A!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.25)!important}
+
+/* 7. Desktop Life Home: replace the chip row with folder tiles (folderInfo + next-event highlight). Phone/Duo unchanged. */
+body.h93:not(.wh115) .h93home .h92mets.h1182pills.dkfolds,
+html body.h93:not(.wh115) .h93home .h1182pills.dkfolds{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;
+  width:100%!important;
+  margin:0 0 4px!important;
+  padding:0!important;
+  overflow:visible!important;
+  flex-wrap:unset!important;
+  align-items:stretch!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important
+}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:12px!important;
+  flex:none!important;
+  width:auto!important;min-width:0!important;
+  height:auto!important;min-height:92px!important;max-height:none!important;
+  aspect-ratio:auto!important;
+  padding:16px 16px 16px 14px!important;
+  margin:0!important;
+  text-align:left!important;
+  white-space:normal!important;
+  cursor:pointer;
+  box-sizing:border-box;
+  background:var(--dk-card)!important;
+  border:1px solid var(--dk-line)!important;
+  border-radius:var(--dk-r)!important;
+  box-shadow:var(--dk-sh)!important;
+  color:#1A1A1A!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold-ic{
+  width:44px;height:44px;border-radius:14px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--dkc) 18%,#fff);
+  color:var(--dkc)
+}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold-ic svg{display:block;width:22px;height:22px}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold-mid b{
+  display:block!important;
+  font-size:15px!important;font-weight:700!important;letter-spacing:-.01em;line-height:1.2;
+  color:#1A1A1A!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold-mid small{
+  display:block;
+  font-size:12px!important;font-weight:400!important;line-height:1.3;
+  color:#8A817A!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold-num{flex:0 0 auto;text-align:right;max-width:48%;min-width:0}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold-num b{
+  display:block!important;
+  font-size:26px!important;font-weight:700!important;letter-spacing:-.03em;line-height:1.05;
+  color:#1A1A1A!important;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold-num small{
+  display:block;
+  margin-top:2px;
+  font-size:11px!important;font-weight:500!important;line-height:1.25;
+  color:#8A817A!important;
+  white-space:nowrap
+}
+/* featured tile: Life coral, same rule as the original home week tiles (next upcoming non-work event) */
+body.h93:not(.wh115) .h93home .dkfolds .dkfold.on{
+  background:#EF6F5E!important;
+  border-color:#EF6F5E!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(239,111,94,.28),0 2px 6px rgba(239,111,94,.18)!important;
+  color:#fff!important
+}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold.on .dkfold-ic{background:rgba(255,255,255,.28);color:#fff}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold.on .dkfold-mid b,
+body.h93:not(.wh115) .h93home .dkfolds .dkfold.on .dkfold-num b{color:#fff!important}
+body.h93:not(.wh115) .h93home .dkfolds .dkfold.on .dkfold-mid small,
+body.h93:not(.wh115) .h93home .dkfolds .dkfold.on .dkfold-num small{color:rgba(255,255,255,.86)!important}
+body.gdark.h93:not(.wh115) .h93home .dkfolds .dkfold:not(.on){
+  background:linear-gradient(180deg,#1C1C1C 0%,#161616 100%)!important;
+  border-color:#2A2A2A!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.25)!important;
+  color:#F2ECE6!important
+}
+body.gdark.h93:not(.wh115) .h93home .dkfolds .dkfold:not(.on) .dkfold-ic{background:color-mix(in srgb,var(--dkc) 22%,#1C1C1C)}
+body.gdark.h93:not(.wh115) .h93home .dkfolds .dkfold:not(.on) .dkfold-mid b,
+body.gdark.h93:not(.wh115) .h93home .dkfolds .dkfold:not(.on) .dkfold-num b{color:#F2ECE6!important}
+body.gdark.h93:not(.wh115) .h93home .dkfolds .dkfold:not(.on) .dkfold-mid small,
+body.gdark.h93:not(.wh115) .h93home .dkfolds .dkfold:not(.on) .dkfold-num small{color:#93887F!important}
+@media (max-width:1279px){
+  body.h93:not(.wh115) .h93home:has(.dkfolds){grid-template-areas:"a a" "w r"!important}
+  body.h93:not(.wh115) .h93home .h92mets.h1182pills.dkfolds{gap:10px!important}
+  body.h93:not(.wh115) .h93home .dkfolds .dkfold{min-height:84px!important;padding:12px 12px 12px 10px!important;gap:10px!important}
+  body.h93:not(.wh115) .h93home .dkfolds .dkfold-ic{width:38px;height:38px;border-radius:12px}
+  body.h93:not(.wh115) .h93home .dkfolds .dkfold-ic svg{width:18px;height:18px}
+  body.h93:not(.wh115) .h93home .dkfolds .dkfold-mid b{font-size:14px!important}
+  body.h93:not(.wh115) .h93home .dkfolds .dkfold-num b{font-size:22px!important}
+  body.h93:not(.wh115) .h93home .dkfolds .dkfold-num small{white-space:normal;max-width:7.2em}
+  body.h93:not(.wh115) .h93home .dkfolds .dkfold-mid b{white-space:nowrap}
+}
+
+/* 8. Desktop habit tracker: same week grid as the phone Routine tracker (name, then 7 lilac dots, MO–SU, week arrows). */
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h1187hlist{
+  max-height:none!important;overflow:visible!important;height:auto!important
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .dkhth,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rth{
+  display:grid;grid-template-columns:36px 1fr 36px;align-items:center;gap:10px;margin:4px 0 14px
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .dkhth b,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rth b{
+  text-align:center;font-size:15px;font-weight:600;color:#1A1A1A;letter-spacing:-.01em
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .dkhth button,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rth button{
+  width:36px;height:36px;padding:0;border:0;border-radius:50%;
+  background:rgba(169,124,214,.12);color:#1A1A1A;font-size:20px;line-height:1;cursor:pointer
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .dkhth button:disabled,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rth button:disabled{opacity:.35;cursor:default}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114hg{
+  display:flex;flex-direction:column;gap:10px;background:transparent;border:0;padding:0
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114hr{
+  display:flex!important;flex-direction:column;align-items:stretch;gap:6px;
+  padding:0!important;border:0!important;min-width:0
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114hr + .h114hr{margin-top:6px}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114hn i,
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114hn small,
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114sk,
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114dl small{display:none!important}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114hn{
+  display:block;min-width:0;gap:0
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114hn b{
+  display:block;font-size:13px!important;font-weight:400!important;color:#1A1A1A!important;
+  letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114hh,
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114dots,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rthd,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtdots{
+  display:grid!important;grid-template-columns:repeat(7,minmax(20px,1fr))!important;
+  align-items:center;gap:4px;min-width:0
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114hh{margin-bottom:2px}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114dl,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtdl{
+  display:block;font-size:11px!important;font-weight:400!important;letter-spacing:.04em;
+  text-transform:uppercase;color:#A0A0A0!important;text-align:center;line-height:1
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114dl.td,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtdl.td{color:#A97CD6!important;font-weight:600!important}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114tk,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtdot{
+  width:22px!important;height:22px!important;margin:0 auto;justify-self:center;
+  border-radius:50%;border:1.5px solid #E6E3E0;background:transparent!important;
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  padding:0;font-size:11px;line-height:1;color:#fff;font-weight:700;transform:none;
+  box-shadow:none;cursor:pointer
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114tk.on,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtdot.on{
+  background:#A97CD6!important;border-color:#A97CD6!important;border-style:solid!important
+}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114tk.td,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtdot.td{box-shadow:0 0 0 3px rgba(169,124,214,.22)}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114tk.fut,
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114tk:disabled,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtdot.fut,
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtdot:disabled{opacity:.35;cursor:default;background:transparent!important}
+body.h93:not(.wh115) .h93home .h114hab.dkhabs .h114tk:hover:not(:disabled){transform:none;border-color:#C4B6D4}
+body.h93:not(.wh115) .gpanel .m4rtrack{min-width:0}
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtn{
+  font-size:13px;font-weight:400;color:#1A1A1A;min-width:0;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;line-height:1.25
+}
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtr{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0}
+body.h93:not(.wh115) .gpanel .m4rtrack .m4rtg{display:flex;flex-direction:column;gap:10px;min-width:0}
+body.h93:not(.wh115) .gpanel .card:has(.heat)[hidden],
+body.h93:not(.wh115) .gpanel .card:has(.heat).dkhide{display:none!important}
+body.gdark.h93:not(.wh115) .h93home .h114hab.dkhabs .dkhth b,
+body.gdark.h93:not(.wh115) .gpanel .m4rtrack .m4rth b,
+body.gdark.h93:not(.wh115) .h93home .h114hab.dkhabs .h114hn b,
+body.gdark.h93:not(.wh115) .gpanel .m4rtrack .m4rtn{color:#F2ECE6!important}
+body.gdark.h93:not(.wh115) .h93home .h114hab.dkhabs .h114tk,
+body.gdark.h93:not(.wh115) .gpanel .m4rtrack .m4rtdot{border-color:#3A3532;background:transparent!important}
+body.gdark.h93:not(.wh115) .h93home .h114hab.dkhabs .h114tk.on,
+body.gdark.h93:not(.wh115) .gpanel .m4rtrack .m4rtdot.on{background:#A97CD6!important;border-color:#A97CD6!important}
+body.gdark.h93:not(.wh115) .h93home .h114hab.dkhabs .dkhth button,
+body.gdark.h93:not(.wh115) .gpanel .m4rtrack .m4rth button{background:rgba(169,124,214,.22);color:#F2ECE6}
+}
 </style>
 </head>
 <body>
@@ -14217,6 +14494,134 @@ document.addEventListener("keydown",function(e){
   if(t.classList&&(t.classList.contains("pjf")||t.classList.contains("w115f")||t.classList.contains("pjmi-t"))){e.preventDefault();t.click()}});
 window.addEventListener("scroll",function(e){var t=e.target;if(t!==document&&t!==document.documentElement&&t!==document.body)return;if(PJ.menu){PJ.menu=null;pjMenuDraw(null)}},true);
 window.addEventListener("resize",function(){if(PJ.menu){PJ.menu=null;pjMenuDraw(null)}});
+
+/* vDesk: desktop Life Settings dialog shows the title in sentence case like the phone page ("Settings", not "SETTINGS").
+   Text only; desktop (>=1000px) only. */
+(function(){
+  if(window.__dkset)return;window.__dkset=1;
+  function paint(){
+    if(window.innerWidth<1000)return;
+    var b=document.body;if(!b||!b.classList.contains('h93')||b.classList.contains('wh115'))return;
+    var p=document.querySelector('.cx-set .cx-sh .hpill, .cx-set .cx-sh > span');
+    if(p&&/^\s*settings\s*$/i.test(p.textContent)&&p.textContent!=='Settings')p.textContent='Settings';
+  }
+  function start(){
+    var root=document.getElementById('cxset');if(!root){setTimeout(start,300);return}
+    new MutationObserver(paint).observe(root,{childList:true,subtree:true});paint();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+/* Desktop Life Home folder tiles. Uses folderInfo() and the original next-event highlight. Width <1000 keeps the chips. */
+(function(){
+  if(window.__dkfold||typeof h1182Pills!=='function')return;window.__dkfold=1;
+  var _pills=h1182Pills;
+  h1182Pills=function(){
+    if(window.innerWidth<1000)return _pills.apply(this,arguments);
+    var ids=['workout','routine','todo','errand','budget'];
+    var nxt=h92Events(TODAY,1)[0],focus=nxt&&nxt.cat!=='work'?nxt.cat:'workout';
+    var html=ids.map(function(id){
+      var k=CAT[id],f=folderInfo(k),on=id===focus;
+      return '<button type="button" class="dkfold'+(on?' on':'')+'" data-a="go" data-v="'+id+'" style="--dkc:'+k.color+'" aria-label="'+esc(k.label)+'">'+
+        '<i class="dkfold-ic" aria-hidden="true">'+h92ic(id,22)+'</i>'+
+        '<span class="dkfold-mid"><b>'+esc(k.label)+'</b><small>'+esc(f.x)+'</small></span>'+
+        '<span class="dkfold-num"><b>'+esc(String(f.n))+'</b><small>'+esc((f.s||'').split(' · ')[0])+'</small></span>'+
+      '</button>';
+    }).join('');
+    return '<div class="h92mets h1182pills dkfolds" role="navigation" aria-label="Home spaces">'+html+'</div>';
+  };
+})();
+
+/* Desktop habit tracker: same week grid, data and ticks as the phone Routine tracker. Width <1000 is untouched. */
+(function(){
+  if(window.__dkhab||typeof h114Habits!=='function')return;window.__dkhab=1;
+  var DKW={w:0};
+  var LABS=['MO','TU','WE','TH','FR','SA','SU'];
+  var MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function desk(){return window.innerWidth>=1000}
+  function life(){var b=document.body;return b&&b.classList.contains('h93')&&!b.classList.contains('wh115')}
+  function has(id,d){try{if(window.h1187&&typeof h1187.has==='function')return !!h1187.has(id,d)}catch(e){}return false}
+  function daysOf(){
+    if(DKW.w>0)DKW.w=0;
+    var start=addD(wkS(TODAY),(DKW.w||0)*7);
+    return [0,1,2,3,4,5,6].map(function(k){return addD(start,k)});
+  }
+  function rangeLab(days){
+    var a=dO(days[0]),b=dO(days[6]);
+    if(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear())
+      return a.getDate()+' \u2013 '+b.getDate()+' '+MONS[b.getMonth()];
+    if(a.getFullYear()===b.getFullYear())
+      return a.getDate()+' '+MONS[a.getMonth()]+' \u2013 '+b.getDate()+' '+MONS[b.getMonth()];
+    return a.getDate()+' '+MONS[a.getMonth()]+' '+a.getFullYear()+' \u2013 '+b.getDate()+' '+MONS[b.getMonth()]+' '+b.getFullYear();
+  }
+  function weekNav(days){
+    return '<div class="m4rth dkhth">'+
+      '<button type="button" data-dkhab="w" data-v="-1" aria-label="Previous week">\u2039</button>'+
+      '<b>'+rangeLab(days)+'</b>'+
+      '<button type="button" data-dkhab="w" data-v="1" aria-label="Next week"'+(DKW.w>=0?' disabled':'')+'>\u203a</button>'+
+    '</div>';
+  }
+  function dotsHTML(id,name,days){
+    return days.map(function(d){
+      var on=has(id,d),fut=d>TODAY;
+      return '<button type="button" class="h114tk m4rtdot'+(on?' on':'')+(d===TODAY?' td':'')+(fut?' fut':'')+'" data-h1187="rhab" data-v="'+id+'|'+d+'"'+(fut?' disabled':'')+' aria-pressed="'+on+'" aria-label="'+esc(name)+' '+d+(on?' done':'')+'">'+(on?'\u2713':'')+'</button>';
+    }).join('');
+  }
+  var _h=h114Habits;
+  h114Habits=function(){
+    if(!desk())return _h.apply(this,arguments);
+    var days=daysOf(),steps=ROUTINE||[],shown=steps.slice(0,5);
+    var dn=steps.filter(function(r){return has(r[0],TODAY)}).length;
+    var head='<div class="h114hr h114hh">'+days.map(function(d,i){return '<span class="h114dl'+(d===TODAY?' td':'')+'">'+LABS[i]+'</span>'}).join('')+'</div>';
+    var rows=shown.map(function(r){
+      return '<div class="h114hr"><span class="h114hn"><b>'+esc(r[2])+'</b></span><span class="h114dots">'+dotsHTML(r[0],r[2],days)+'</span></div>';
+    }).join('');
+    return '<div class="h92c h114hab dkhabs"><div class="q-ch"><div><b>Habit tracker</b><small class="q-mut">In sync with Routine</small></div><div class="h1187habr"><span class="q-pc">'+dn+'/'+steps.length+' today</span><button type="button" class="q-lnk" data-a="go" data-v="routine">Open routine \u2192</button></div></div>'+weekNav(days)+'<div class="h114hg">'+head+'<div class="h1187hlist">'+rows+'</div></div></div>';
+  };
+  function paintDeskRoutine(){
+    if(!desk()||!life())return;
+    var v=(typeof S==='object'&&S.view)||(location.hash||'#home').replace('#','');
+    if(v!=='routine')return;
+    var heat=document.querySelector('.gpanel .heat');
+    var old=heat&&(heat.closest('section.card')||heat.closest('.card'));
+    var host=document.querySelector('.gpanel .m4rtrack');
+    if(!host&&old&&old.parentNode){
+      host=document.createElement('section');
+      host.className='card m4rtrack';
+      old.parentNode.insertBefore(host,old);
+    }
+    if(old){old.setAttribute('hidden','');old.classList.add('dkhide');old.setAttribute('aria-hidden','true')}
+    if(!host)return;
+    var days=daysOf(),steps=ROUTINE||[];
+    var cols='<div class="m4rtr m4rthd">'+days.map(function(d,i){return '<span class="m4rtdl'+(d===TODAY?' td':'')+'">'+LABS[i]+'</span>'}).join('')+'</div>';
+    var rows=steps.map(function(s){
+      return '<div class="m4rtr"><span class="m4rtn">'+esc(s[2])+'</span><div class="m4rtdots">'+dotsHTML(s[0],s[2],days)+'</div></div>';
+    }).join('');
+    host.innerHTML=weekNav(days)+'<div class="m4rtg">'+cols+rows+'</div>';
+  }
+  var _r=render;
+  render=function(){
+    _r.apply(this,arguments);
+    try{
+      if(desk()){
+        var list=document.querySelector('.h93home .h114hab .h1187hlist');
+        if(list)list.style.maxHeight='';
+        paintDeskRoutine();
+      }
+    }catch(e){}
+  };
+  document.addEventListener('click',function(e){
+    if(!desk())return;
+    var b=e.target&&e.target.closest&&e.target.closest('[data-dkhab="w"]');
+    if(!b||b.disabled)return;
+    e.preventDefault();e.stopPropagation();
+    var n=(DKW.w||0)+(+b.getAttribute('data-v'));
+    if(n>0)n=0;
+    if(n===DKW.w)return;
+    DKW.w=n;
+    if(typeof render==='function')render();
+  },true);
+})();
 
 render();
 if(CXC.pair&&!cxOn())cxPairPoll();

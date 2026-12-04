@@ -1,4 +1,4 @@
-/* Lifey service worker: push notifications only. vWork 2026-11-28.
+/* Lifey service worker: push notifications only. vDesk 2026-12-04.
    There is deliberately NO fetch handler and NO cache: every page load goes to the network, so app updates land as before. */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
